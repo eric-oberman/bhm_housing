@@ -1,5 +1,16 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { User } from '@binghamton-housing/shared';
+
+// User types (moved from shared package for deployment)
+interface User {
+  id: string;
+  email: string;
+  firstName: string;
+  lastName: string;
+  role: 'student' | 'staff' | 'admin';
+  status: 'active' | 'inactive' | 'suspended' | 'graduated';
+  createdAt: string;
+  updatedAt: string;
+}
 
 interface AuthContextType {
   user: User | null;
